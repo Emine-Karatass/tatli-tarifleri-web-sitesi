@@ -57,6 +57,7 @@ Evde kolayca hazırlanabilecek tatlı tariflerini bir araya getiren, kullanıcı
 |---|---|
 | 1 | HTML iskeleti, ortak menü, ana sayfa içeriği |
 | 2 | 5 sayfa, site adı, tarif ve ölçü tabloları, tarif ekleme formu, CSS stilleri |
+| 3 | Flexbox ile header ve menü, hover efekti, Hakkımda sayfası, ana sayfa düzeni, yeni tarifler |
 
 ## Haftalık videolar
 [Google Drive klasörü](https://drive.google.com/drive/folders/1tbDeBUlAgZ8JO7g2k2HkX7BDX10PWXes?usp=sharing)
