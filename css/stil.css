@@ -109,3 +109,27 @@ main.ana-sayfa {
     max-height: 450px;
     object-fit: cover;
 }
+.basarili {
+    color: var(--primary-color);
+    font-weight: bold;
+}
+@media (max-width: 768px) {
+  header nav ul {
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+  }
+
+  main {
+    padding: 15px;
+  }
+
+  form input, form select, form textarea, form button {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+.tablo-kapsayici {
+  width: 100%;
+  overflow-x: auto;
+}

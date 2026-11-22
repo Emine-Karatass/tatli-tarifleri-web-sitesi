@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tarif Ekle-Tatlı Lezzetler</title>
     <link rel="stylesheet" href="css/stil.css">
 </head>
+
 <body>
     <header>
         <img src="img/logo2.png" alt="Tatlı Lezzetler Logo" width="80">
@@ -25,6 +27,7 @@
         <section id="tarif-formu">
             <h2>Yeni Tarif Ekle</h2>
             <form id="tarifFormu">
+                <p id="mesaj"></p>
                 <p>
                     <label for="tarifAdi">Tarif Adı:</label>
                     <input type="text" id="tarifAdi" name="tarifAdi" placeholder="Örn. Sütlaç" required>
@@ -45,11 +48,11 @@
                 </p>
                 <p>
                     <label for="kategori">Kategori:</label><br>
-                    <select id="kategori" name="kategori">
-                        <option value="">Sütlü Tatlı</option>
-                        <option value="Kek">Şerbetli Tatlı</option>
-                        <option value="Kurabiye">Kurabiye</option>
-                    </select>
+                   <select id="kategori" name="kategori">
+                    <option value="Sütlü Tatlı">Sütlü Tatlı</option>
+                    <option value="Şerbetli Tatlı">Şerbetli Tatlı</option>
+                    <option value="Kurabiye">Kurabiye</option>
+                </select>
                 </p>
                 <p>
                     <label for="malzemeler">Malzemeler:</label><br>
@@ -67,6 +70,7 @@
     <footer>
         <p>&copy; 2026 Tatlı Lezzetler &middot; BLM2537</p>
     </footer>
+   <script src="js/script.js" defer></script>
 </body>
 </html>
     
