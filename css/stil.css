@@ -34,7 +34,7 @@ table{
     
 }
 caption{
-    text-align:left
+    text-align:left;
     font-weight:bold;
     margin-bottom: 8px;
 }
@@ -132,4 +132,46 @@ main.ana-sayfa {
 .tablo-kapsayici {
   width: 100%;
   overflow-x: auto;
+}
+.vurgulu {
+    background-color: #fff3cd;
+    font-weight: bold;
+}
+
+body.karanlik {
+    --primary-color: #dcb26e;
+    --accent-color: #0e192f;
+    --kenar: #516692;
+    --baglanti-renk: #dbba85;
+}
+
+body.karanlik header {
+    background-color: #1c2537;
+}
+
+body.karanlik header h1,
+body.karanlik nav a {
+    color: #E5E7EB;
+}
+
+body.karanlik nav a:hover {
+    background-color: #FCA311;
+    color: #14213D;
+}
+button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: var(--vurgu-renk);
+}
+
+body.karanlik button {
+    color: #14213D;
 }
