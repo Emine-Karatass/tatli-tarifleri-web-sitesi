@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tarif Ekle-Tatlı Lezzetler</title>
@@ -27,7 +27,7 @@
     <main>
         <section id="tarif-formu">
             <h2>Yeni Tarif Ekle</h2>
-            <form id="tarifFormu">
+            <form id="tarifFormu" novalidate>
                 <p id="mesaj"></p>
                 <p>
                     <label for="tarifAdi">Tarif Adı:</label>
@@ -38,14 +38,12 @@
                     <input type="number" id="sure" name="sure" min="1" max="300" required>
                 </p>
                 <p>
-                    Zorluk:
-                    <br>
-                    <input type="radio" id="kolay" name="zorluk" value="Kolay" checked>
-                    <label for="kolay">Kolay</label>
-                    <input type="radio" id="orta" name="zorluk" value="Orta">
-                    <label for="orta">Orta</label>
-                    <input type="radio" id="zor" name="zorluk" value="Zor">
-                    <label for="zor">Zor</label>
+                  <label>Zorluk:</label>
+                        <div class="zorluk-secenekleri">
+                        <label><input type="radio" name="zorluk" value="Kolay" checked> Kolay</label>
+                        <label><input type="radio" name="zorluk" value="Orta"> Orta</label>
+                        <label><input type="radio" name="zorluk" value="Zor"> Zor</label>
+                        </div>
                 </p>
                 <p>
                     <label for="kategori">Kategori:</label><br>
