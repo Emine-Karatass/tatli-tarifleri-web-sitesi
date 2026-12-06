@@ -1,0 +1,252 @@
+* {
+    box-sizing: border-box;
+}
+:root {
+    --primary-color: #3b2f2f;
+    --accent-color: #d8d0bf;
+    --baglanti-renk: #3b2f2f;
+    --kenar: #bfb59f;
+    --vurgu-renk: #b36220;
+}
+
+body {
+    background-color: var(--accent-color);
+    font-family: Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--primary-color);
+  
+     }
+
+h1,h2,h3{
+    color: var(--primary-color);
+}
+a {
+    color: var(--baglanti-renk);
+}
+a:hover{
+    color: var(--vurgu-renk);
+}
+
+table{
+    width: 100%;
+    border-collapse: collapse;
+    
+}
+caption{
+    text-align:left;
+    font-weight:bold;
+    margin-bottom: 8px;
+}
+th, td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--kenar);
+}
+
+th {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+
+header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 24px;
+    background-color: #d8d0bf;
+    
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.4rem;
+    color: rgb(113, 97, 84);
+}
+
+nav {
+    margin-left: auto;
+}
+
+nav ul {
+    display: flex;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+nav a {
+    display: block;
+    padding: 8px 14px;
+    border-radius: 6px;
+    color:  rgb(99, 85, 74);
+    text-decoration: none;
+    
+}
+
+nav a:hover{
+    background-color: var(--primary-color);
+    color: white;
+}
+main {
+    padding: 24px;
+}
+main.ana-sayfa {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+#gunun-tatlisi h2 {
+    text-align: center;
+}
+
+#gunun-tatlisi img {
+    display: block;
+    width: 100%;
+    max-height: 450px;
+    object-fit: cover;
+}
+.basarili {
+    color: var(--primary-color);
+    font-weight: bold;
+}
+@media (max-width: 768px) {
+  header nav ul {
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+  }
+
+  main {
+    padding: 15px;
+  }
+
+  form input, form select, form textarea, form button {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+.tablo-kapsayici {
+  width: 100%;
+  overflow-x: auto;
+}
+.vurgulu {
+    background-color: #fff3cd;
+    font-weight: bold;
+}
+
+body.karanlik {
+    --primary-color: #dcb26e;
+    --accent-color: #0e192f;
+    --kenar: #516692;
+    --baglanti-renk: #dbba85;
+}
+
+body.karanlik header {
+    background-color: #1c2537;
+}
+
+body.karanlik header h1,
+body.karanlik nav a {
+    color: #E5E7EB;
+}
+
+body.karanlik nav a:hover {
+    background-color: #FCA311;
+    color: #14213D;
+}
+button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: var(--vurgu-renk);
+}
+
+body.karanlik button {
+    color: #14213D;
+}
+.hata {
+    color: #b00020;
+    font-weight: bold;
+}
+
+body.karanlik .hata {
+    color: #ff8a80;
+}
+#tarif-formu {
+  max-width: 520px;
+  margin: 40px auto;
+  padding: 32px;
+  background-color: #f7f3eb; 
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(59, 47, 47, 0.12);
+}
+
+#tarif-formu h2 {
+  text-align: center;
+  margin-bottom: 24px;
+  color: #3b2f2f;
+}
+
+
+#tarifFormu label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #3b2f2f;
+}
+
+#tarifFormu input[type="text"],
+#tarifFormu input[type="number"],
+#tarifFormu select,
+#tarifFormu textarea {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 18px;
+  border: 1px solid #c9beae;
+  border-radius: 8px;
+  font-size: 15px;
+  box-sizing: border-box;
+  background-color: #ffffff;
+}
+
+
+#tarifFormu input:focus,
+#tarifFormu select:focus,
+#tarifFormu textarea:focus {
+  outline: none;
+  border-color: #3b2f2f;
+}
+
+
+#tarifFormu input[type="radio"] {
+  margin-right: 4px;
+  margin-bottom: 18px;
+  accent-color: #3b2f2f;
+}
+
+
+#tarifFormu button[type="submit"] {
+  width: 100%;
+  padding: 12px;
+  background-color: #3b2f2f;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+#tarifFormu button[type="submit"]:hover {
+  background-color: #544343;
+}
