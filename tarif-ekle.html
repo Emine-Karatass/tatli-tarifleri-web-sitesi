@@ -28,7 +28,7 @@
         <section id="tarif-formu">
             <h2>Yeni Tarif Ekle</h2>
             <form id="tarifFormu" novalidate>
-                <p id="mesaj"></p>
+                <p id="mesaj"></p>  
                 <p>
                     <label for="tarifAdi">Tarif Adı:</label>
                     <input type="text" id="tarifAdi" name="tarifAdi" placeholder="Örn. Sütlaç" required>
@@ -60,6 +60,10 @@
                 <p>
                     <label for="yapilisi">Yapılışı:</label><br>
                     <textarea id="yapilisi" name="yapilisi" rows="4" cols="40"></textarea>
+                </p>
+                <p>
+                    <label for="gorsel">Görsel adresi :</label><br>
+                    <input type="url" id="gorsel" name="gorsel" placeholder="https://...">
                 </p>
                 <button type="submit">Tarifi Ekle</button>
             </form>
