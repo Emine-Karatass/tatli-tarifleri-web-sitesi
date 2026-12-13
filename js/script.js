@@ -1,4 +1,4 @@
-const temaDugmesi = document.querySelector("#tema"); 
+const temaDugmesi = document.querySelector("#tema");
 
 if (temaDugmesi) {
     temaDugmesi.addEventListener("click", function () {
@@ -12,7 +12,7 @@ if (temaDugmesi) {
     });
 }
 
- 
+
 let begeni = 12;
 let begenildi = false;
 
@@ -35,7 +35,6 @@ if (begenDugmesi && begeniYazisi) {
 }
 
 
-
 const form = document.querySelector("#tarifFormu");
 const mesaj = document.querySelector("#mesaj");
 
@@ -49,6 +48,7 @@ if (form && mesaj) {
         const kategori = document.querySelector("#kategori").value;
         const malzemeler = document.querySelector("#malzemeler").value.trim();
         const yapilisi = document.querySelector("#yapilisi").value.trim();
+        const gorsel = document.querySelector("#gorsel").value.trim();
 
         let hata = "";
 
@@ -62,6 +62,8 @@ if (form && mesaj) {
             hata = "Malzemeler en az 10 karakter olmalı.";
         } else if (yapilisi.length < 10) {
             hata = "Yapılışı en az 10 karakter olmalı.";
+        } else if (gorsel !== "" && !gorsel.startsWith("http")) {
+            hata = "Görsel adresi http ile başlamalı.";
         }
 
         if (hata !== "") {
@@ -77,7 +79,8 @@ if (form && mesaj) {
             zorluk: zorluk,
             kategori: kategori,
             malzemeler: malzemeler,
-            yapilisi: yapilisi
+            yapilisi: yapilisi,
+            gorsel: gorsel
         };
 
         const kayitli = JSON.parse(localStorage.getItem("tarifler")) || [];
@@ -95,4 +98,121 @@ if (form && mesaj) {
         mesaj.classList.remove("basarili");
         mesaj.classList.remove("hata");
     });
+}
+
+
+
+
+const ornekTarifler = [
+    {
+        gorsel: "img/muffin.png",
+        ad: "Muffin",
+        malzemeler: "2 su bardağı un\n1 su bardağı şeker\n1/2 su bardağı sıvı yağ\n1 su bardağı süt\n2 adet yumurta\n1 paket kabartma tozu\n1 paket vanilya\n1/2 su bardağı damla çikolata",
+        yapilisi: "Yumurta ve toz şekeri derin bir kapta iyice çırpın.\nİçine süt ve sıvı yağı ekleyip karıştırmaya devam edin.\nUn, kabartma tozu ve vanilyayı eleyerek karışıma ilave edin.\nSon olarak damla çikolataları ekleyip spatula ile nazikçe harmanlayın.\nMuffin kalıplarına paylaştırıp önceden ısıtılmış 180 derece fırında pişirin.\nAfiyet olsun!",
+        zorluk: "Kolay",
+        sure: 30
+    },
+    {
+        gorsel: "img/sütlaç.jpg",
+        ad: "Sütlaç",
+        malzemeler: "1 litre süt\n1 su bardağı pirinç\n1 su bardağı şeker\n1 paket vanilya\n1 çay kaşığı tuz",
+        yapilisi: "Sütü bir tencereye koyup kaynatın.\nPirinçleri ekleyip pişirin.\nŞeker, vanilya ve tuzu ekleyip karıştırın.\nİçine süt ekleyip karıştırarak pişirin.\nÇok yoğun olmaması için dikkat edin.\nSoğuduktan sonra servis yapın.",
+        zorluk: "Kolay",
+        sure: 45
+    },
+    {
+        gorsel: "img/Baklava.png",
+        ad: "Baklava",
+        malzemeler: "1 paket baklavalık yufka\n250 gr tereyağı\n2 su bardağı antep fıstık\n2 su bardağı şeker\n1 su bardağı su\n1 tatlı kaşığı limon suyu",
+        yapilisi: "Yufkaları sırayla dizin.\nHer katın üzerine tereyağını serpin.\nAntep fıstığını ve şekeri karıştırarak üzerine yayın.\nÜzerine su ve limon suyu ekleyin.\n180 derece fırında pişirin.\nSoğuduktan sonra servis yapın.",
+        zorluk: "Zor",
+        sure: 90
+    },
+    {
+        gorsel: "img/kurabiye.jpg",
+        ad: "Kurabiye",
+        malzemeler: "125 gr tereyağı\n1 su bardağı toz şeker\n1/2 su bardağı esmer şeker\n1 adet yumurta\n1/2 paket kabartma tozu\n1 paket vanilya\n1,5 su bardağı un\n1/2 su bardağı damla çikolata",
+        yapilisi: "Tereyağını eritin ve soğutun.\nŞeker ve yumurta ile çırpın.\nSoğutan tereyağını ekleyin ve karıştırın.\nUn, kabartma tozu ve vanilyayı ekleyin ve karıştırın.\nDamla çikolataları ekleyin ve karıştırın.\nCeviz büyüklüğünde parçaları aralıklı olarak tepsiye dizin\nKurabiye kalıplarına dökün ve 180 derece fırında pişirin.",
+        zorluk: "Kolay",
+        sure: 30
+    },
+    {
+        gorsel: "img/muhallebi.jpg",
+        ad: "Muhallebi",
+        malzemeler: "3 yemek kaşığı un\n1/2 su bardağı şeker\n1 litre süt\n1 paket vanilya\n3 yemek kaşığı nişasta",
+        yapilisi: "Un ve nişastayı 1 su bardağı soğuk sütte çözdürün.\nKalan sütü şekerle birlikte tencerede ısıtın.\nÇözdürdüğünüz karışımı ekleyin ve karıştırın.\nKıvam alıva vanilyayı ekleyin ve karıştırın.\nKaselere dökün ve soğutun.\nServis etmeden önce üzerini istediğiniz gibi süsleyin.",
+        zorluk: "Kolay",
+        sure: 45
+    }
+];
+
+
+if (localStorage.getItem("tarifler") === null) {
+    localStorage.setItem("tarifler", JSON.stringify(ornekTarifler));
+}
+
+
+function hucreEkle(satir, yazi) {
+    const hucre = document.createElement("td");
+    hucre.textContent = yazi;
+    satir.appendChild(hucre);
+}
+
+
+function listeYap(listeTuru, metin) {
+    const liste = document.createElement(listeTuru);
+    const satirlar = metin.split("\n");
+
+    for (let i = 0; i < satirlar.length; i++) {
+        if (satirlar[i].trim() !== "") {
+            const madde = document.createElement("li");
+            madde.textContent = satirlar[i].trim();
+            liste.appendChild(madde);
+        }
+    }
+    return liste;
+}
+
+
+const tabloGovdesi = document.querySelector("#tarif-tablosu");
+
+if (tabloGovdesi) {
+    const tarifler = JSON.parse(localStorage.getItem("tarifler")) || [];
+
+    for (let i = 0; i < tarifler.length; i++) {
+        const t = tarifler[i];
+        const satir = document.createElement("tr");
+
+        
+        const gorselHucre = document.createElement("td");
+        const resim = document.createElement("img");
+        if (t.gorsel) {
+            resim.src = t.gorsel;
+        } else {
+            resim.src = "img/logo2.png";
+        }
+        resim.alt = t.ad;
+        resim.width = 100;
+        gorselHucre.appendChild(resim);
+        satir.appendChild(gorselHucre);
+
+        
+        hucreEkle(satir, t.ad);
+
+       
+        const malzemeHucre = document.createElement("td");
+        malzemeHucre.appendChild(listeYap("ul", t.malzemeler));
+        satir.appendChild(malzemeHucre);
+
+        
+        const yapilisHucre = document.createElement("td");
+        yapilisHucre.appendChild(listeYap("ol", t.yapilisi));
+        satir.appendChild(yapilisHucre);
+
+        
+        hucreEkle(satir, t.zorluk);
+        hucreEkle(satir, t.sure + " dakika");
+
+        tabloGovdesi.appendChild(satir);
+    }
 }
