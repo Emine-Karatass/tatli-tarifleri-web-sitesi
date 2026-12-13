@@ -61,6 +61,7 @@ Evde kolayca hazırlanabilecek tatlı tariflerini bir araya getiren, kullanıcı
 | 4 | Medya sorgusu, tablo kapsayıcı, form stilleri, JavaScript giriş (form değerlerini okuma, mesaj gösterme) |
 | 5 | JavaScript ile DOM: karanlık mod düğmesi (tüm sayfalarda), beğen düğmesi (ana sayfa), form gönderme olayı ve başarı mesajı, düğme stilleri |
 | 6 | JavaScript ile form doğrulama (`novalidate`, boş alan, süre aralığı ve metin uzunluğu kontrolü), dinamik hata/başarı uyarı kutuları, geçerli tarif verisini nesne olarak `localStorage`'a kaydetme, form kartı düzeni ve tabloya yeni tarif ekleme |
+| 7 | localStorage'daki tarifleri JavaScript ile Tarif Listesi tablosuna yazma, başlangıç için örnek tarifler, forma görsel adresi alanı |
 
 ## Haftalık videolar
 [Google Drive klasörü](https://drive.google.com/drive/folders/1tbDeBUlAgZ8JO7g2k2HkX7BDX10PWXes?usp=sharing)
