@@ -49,9 +49,7 @@ th {
     color: white;
 }
 
-tbody tr:nth-child(even) {
-    background-color: var(--accent-color);
-}
+
 header {
     display: flex;
     align-items: center;
@@ -174,4 +172,81 @@ button:hover {
 
 body.karanlik button {
     color: #14213D;
+}
+.hata {
+    color: #b00020;
+    font-weight: bold;
+}
+
+body.karanlik .hata {
+    color: #ff8a80;
+}
+#tarif-formu {
+  max-width: 520px;
+  margin: 40px auto;
+  padding: 32px;
+  background-color: #f7f3eb; 
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(59, 47, 47, 0.12);
+}
+
+#tarif-formu h2 {
+  text-align: center;
+  margin-bottom: 24px;
+  color: #3b2f2f;
+}
+
+
+#tarifFormu label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #3b2f2f;
+}
+
+#tarifFormu input[type="text"],
+#tarifFormu input[type="number"],
+#tarifFormu select,
+#tarifFormu textarea {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 18px;
+  border: 1px solid #c9beae;
+  border-radius: 8px;
+  font-size: 15px;
+  box-sizing: border-box;
+  background-color: #ffffff;
+}
+
+
+#tarifFormu input:focus,
+#tarifFormu select:focus,
+#tarifFormu textarea:focus {
+  outline: none;
+  border-color: #3b2f2f;
+}
+
+
+#tarifFormu input[type="radio"] {
+  margin-right: 4px;
+  margin-bottom: 18px;
+  accent-color: #3b2f2f;
+}
+
+
+#tarifFormu button[type="submit"] {
+  width: 100%;
+  padding: 12px;
+  background-color: #3b2f2f;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+#tarifFormu button[type="submit"]:hover {
+  background-color: #544343;
 }
