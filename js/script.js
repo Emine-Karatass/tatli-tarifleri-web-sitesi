@@ -175,44 +175,157 @@ function listeYap(listeTuru, metin) {
 
 
 const tabloGovdesi = document.querySelector("#tarif-tablosu");
+const aramaKutusu = document.querySelector("#arama");
+const zorlukFiltre = document.querySelector("#zorluk-filtre");
+const duzenleFormu = document.querySelector("#duzenle-formu");
+const duzenleMesaj = document.querySelector("#duzenle-mesaj");
 
-if (tabloGovdesi) {
+
+let duzenlenenSira = -1;
+
+
+function tarifleriKaydet(tarifler) {
+    localStorage.setItem("tarifler", JSON.stringify(tarifler));
+}
+
+
+function tabloyuCiz() {
     const tarifler = JSON.parse(localStorage.getItem("tarifler")) || [];
+    const aranan = aramaKutusu.value.trim().toLocaleLowerCase("tr");
+    const secilenZorluk = zorlukFiltre.value;
+
+    tabloGovdesi.textContent = "";
 
     for (let i = 0; i < tarifler.length; i++) {
         const t = tarifler[i];
-        const satir = document.createElement("tr");
 
         
-        const gorselHucre = document.createElement("td");
-        const resim = document.createElement("img");
-        if (t.gorsel) {
-            resim.src = t.gorsel;
-        } else {
-            resim.src = "img/logo2.png";
+        let goster = true;
+        if (secilenZorluk !== "Hepsi" && t.zorluk !== secilenZorluk) {
+            goster = false;
         }
-        resim.alt = t.ad;
-        resim.width = 100;
-        gorselHucre.appendChild(resim);
-        satir.appendChild(gorselHucre);
+        if (!t.ad.toLocaleLowerCase("tr").includes(aranan)) {
+            goster = false;
+        }
 
-        
-        hucreEkle(satir, t.ad);
+        if (goster) {
+            const satir = document.createElement("tr");
 
-       
-        const malzemeHucre = document.createElement("td");
-        malzemeHucre.appendChild(listeYap("ul", t.malzemeler));
-        satir.appendChild(malzemeHucre);
+            
+            const gorselHucre = document.createElement("td");
+            const resim = document.createElement("img");
+            if (t.gorsel) {
+                resim.src = t.gorsel;
+            } else {
+                resim.src = "img/logo2.png";
+            }
+            resim.alt = t.ad;
+            resim.className = "tarif-resmi";
+            gorselHucre.appendChild(resim);
+            satir.appendChild(gorselHucre);
 
-        
-        const yapilisHucre = document.createElement("td");
-        yapilisHucre.appendChild(listeYap("ol", t.yapilisi));
-        satir.appendChild(yapilisHucre);
+            
+            hucreEkle(satir, t.ad);
 
-        
-        hucreEkle(satir, t.zorluk);
-        hucreEkle(satir, t.sure + " dakika");
+            
+            const malzemeHucre = document.createElement("td");
+            malzemeHucre.appendChild(listeYap("ul", t.malzemeler));
+            satir.appendChild(malzemeHucre);
 
-        tabloGovdesi.appendChild(satir);
+            
+            const yapilisHucre = document.createElement("td");
+            yapilisHucre.appendChild(listeYap("ol", t.yapilisi));
+            satir.appendChild(yapilisHucre);
+
+            
+            hucreEkle(satir, t.zorluk);
+            hucreEkle(satir, t.sure + " dakika");
+
+            
+            const islemHucre = document.createElement("td");
+
+            const duzenleDugmesi = document.createElement("button");
+            duzenleDugmesi.textContent = "✏️ Düzenle";
+            duzenleDugmesi.title = "Düzenle";
+            duzenleDugmesi.className = "ikon-dugme";
+            duzenleDugmesi.addEventListener("click", function () {
+                duzenlenenSira = i;
+                document.querySelector("#d-ad").value = t.ad;
+                document.querySelector("#d-sure").value = t.sure;
+                document.querySelector("#d-zorluk").value = t.zorluk;
+                document.querySelector("#d-gorsel").value = t.gorsel || "";
+                duzenleMesaj.textContent = "";
+                duzenleFormu.hidden = false;
+                duzenleFormu.scrollIntoView();
+            });
+            islemHucre.appendChild(duzenleDugmesi);
+
+            const silDugmesi = document.createElement("button");
+            silDugmesi.textContent = "🗑️ Sil";
+            silDugmesi.title = "Sil";
+            silDugmesi.className = "ikon-dugme";
+            silDugmesi.addEventListener("click", function () {
+                if (confirm(t.ad + " tarifi silinsin mi?")) {
+                    tarifler.splice(i, 1);
+                    tarifleriKaydet(tarifler);
+                    duzenleFormu.hidden = true;
+                    tabloyuCiz();
+                }
+            });
+            islemHucre.appendChild(silDugmesi);
+
+            satir.appendChild(islemHucre);
+            tabloGovdesi.appendChild(satir);
+        }
     }
 }
+
+
+if (tabloGovdesi && aramaKutusu && zorlukFiltre && duzenleFormu) {
+    aramaKutusu.addEventListener("input", tabloyuCiz);
+    zorlukFiltre.addEventListener("change", tabloyuCiz);
+
+    
+    duzenleFormu.addEventListener("submit", function (olay) {
+        olay.preventDefault();
+
+        const yeniAd = document.querySelector("#d-ad").value.trim();
+        const yeniSure = Number(document.querySelector("#d-sure").value);
+        const yeniZorluk = document.querySelector("#d-zorluk").value;
+        const yeniGorsel = document.querySelector("#d-gorsel").value.trim();
+
+        let hata = "";
+
+        if (yeniAd.length < 3) {
+            hata = "Tarif adı en az 3 karakter olmalı.";
+        } else if (yeniSure < 1 || yeniSure > 300) {
+            hata = "Hazırlama süresi 1 ile 300 dakika arasında olmalı.";
+        } else if (yeniGorsel !== "" && !yeniGorsel.startsWith("http") && !yeniGorsel.startsWith("img/")) {
+            hata = "Görsel adresi http ya da img/ ile başlamalı.";
+        }
+
+        if (hata !== "") {
+            duzenleMesaj.textContent = hata;
+            duzenleMesaj.classList.add("hata");
+            return;
+        }
+
+        const tarifler = JSON.parse(localStorage.getItem("tarifler")) || [];
+        tarifler[duzenlenenSira].ad = yeniAd;
+        tarifler[duzenlenenSira].sure = yeniSure;
+        tarifler[duzenlenenSira].zorluk = yeniZorluk;
+        tarifler[duzenlenenSira].gorsel = yeniGorsel;
+        tarifleriKaydet(tarifler);
+
+        duzenleFormu.hidden = true;
+        tabloyuCiz();
+    });
+
+    
+    document.querySelector("#d-iptal").addEventListener("click", function () {
+        duzenleFormu.hidden = true;
+    });
+
+    tabloyuCiz();
+}
+
