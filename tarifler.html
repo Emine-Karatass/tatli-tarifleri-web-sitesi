@@ -25,26 +25,70 @@
 
     <main>
         <section id="tarif-listesi">
-            <h2>Tarifler</h2>
-            <div class="tablo-kapsayici">
-            <table>
-                <caption>Tatlı Tarifleri Listesi</caption>
-                <thead>
-                    <tr>
-                        <th>Görsel</th>
-                        <th>Tarif Adı</th>
-                        <th>Malzemeler</th>
-                        <th>Yapılışı</th>
-                        <th>Zorluk Seviyesi</th>
-                        <th>Hazırlama Süresi</th>
+    <h2>Tarifler</h2>
 
-                    </tr>
-                </thead>
-               <tbody id="tarif-tablosu"></tbody>
-            </table>
-            </div>
-            <button id="tema">Karanlık</button>
-        </section>
+    <form id="duzenle-formu" novalidate hidden>
+        <h3>Tarifi Düzenle</h3>
+        <p id="duzenle-mesaj"></p>
+        <p>
+            <label for="d-ad">Tarif adı:</label><br>
+            <input type="text" id="d-ad">
+        </p>
+        <p>
+            <label for="d-sure">Hazırlama süresi (dk):</label><br>
+            <input type="number" id="d-sure">
+        </p>
+        <p>
+            <label for="d-zorluk">Zorluk:</label><br>
+            <select id="d-zorluk">
+                <option value="Kolay">Kolay</option>
+                <option value="Orta">Orta</option>
+                <option value="Zor">Zor</option>
+            </select>
+        </p>
+        <p>
+            <label for="d-gorsel">Görsel adresi (isteğe bağlı):</label><br>
+            <input type="url" id="d-gorsel" placeholder="https://...">
+        </p>
+        <button type="submit">Kaydet</button>
+        <button type="button" id="d-iptal">İptal</button>
+    </form>
+
+    <div class="arac-cubugu">
+        <div class="arac-grubu">
+            <label for="arama">🔍 Tarif ara</label>
+            <input type="text" id="arama" placeholder="Tarif adını yazın...">
+        </div>
+        <div class="arac-grubu">
+            <label for="zorluk-filtre">Zorluk</label>
+            <select id="zorluk-filtre">
+                <option value="Hepsi">Hepsi</option>
+                <option value="Kolay">Kolay</option>
+                <option value="Orta">Orta</option>
+                <option value="Zor">Zor</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="tablo-kapsayici">
+        <table>
+            <caption>Tatlı Tarifleri Listesi</caption>
+            <thead>
+                <tr>
+                    <th>Görsel</th>
+                    <th>Tarif Adı</th>
+                    <th>Malzemeler</th>
+                    <th>Yapılışı</th>
+                    <th>Zorluk Seviyesi</th>
+                    <th>Hazırlama Süresi</th>
+                    <th>İşlemler</th>
+                </tr>
+            </thead>
+            <tbody id="tarif-tablosu"></tbody>
+        </table>
+    </div>
+</section>
+       
     </main>
 
     <footer>
